@@ -36,7 +36,7 @@ public class Patient {
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @OneToOne(cascade = {CascadeType.ALL})
+    @OneToOne(cascade = {CascadeType.ALL},orphanRemoval = true)//by default false, and we should only kept orphanremoval only in patient side coz parent side dictates how child side should work 
     @JoinColumn(name = "patient_insurance",unique = true)
     private Insurance insurance;//should be owning side
 

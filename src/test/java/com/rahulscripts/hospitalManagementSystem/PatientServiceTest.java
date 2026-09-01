@@ -39,6 +39,11 @@ public class PatientServiceTest {
     }
 
     @Test
+    public void testDeleteInsuranceInPatient(){
+        insuranceService.removeInsuranceOfAPatient(1l);
+    }
+
+    @Test
     public void testCreateNewAppointment(){
         Appointment appointment = Appointment.builder()
                         .appointmentTime(LocalDateTime.of(2025, 11, 1, 14, 0, 0))
